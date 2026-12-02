@@ -63,8 +63,9 @@ grafico_status = px.pie(
 
 st.plotly_chart(grafico_status, use_container_width=True)
 st.write(
-    "Interpretação: aproximadamente metade dos clientes cancelou "
-    "a assinatura (50,3%), indicando uma taxa elevada de cancelamento."
+    f"Interpretação: {percentual:.1f}% dos clientes selecionados "
+    f"cancelaram a assinatura, totalizando {total_cancelados} "
+    f"cancelamentos entre {total_clientes} clientes."
 )
 
 # Gráfico 2: cancelamentos por tipo de assinatura
@@ -89,11 +90,14 @@ grafico_plano = px.bar(
 
 st.plotly_chart(grafico_plano, use_container_width=True)
 
-st.write(
-    "Interpretação: o plano Basic apresentou a maior quantidade de "
-    "cancelamentos, com 1.027 clientes. Além disso, sua taxa de "
-    "cancelamento foi de 61,83%, superior às demais assinaturas."
-)
+if not dados_plano.empty:
+    maior_plano = dados_plano.iloc[0]
+
+    st.write(
+        f"Interpretação: o plano com mais cancelamentos foi "
+        f"{maior_plano['Tipo de assinatura']}, com "
+        f"{maior_plano['Cancelamentos']} clientes."
+    )
 
 # Gráfico 3: cancelamentos por região
 st.subheader("3. Cancelamentos por região")
@@ -115,8 +119,12 @@ grafico_regiao = px.bar(
 
 st.plotly_chart(grafico_regiao, use_container_width=True)
 
-st.write(
-    "Interpretação: a América do Sul apresentou a maior quantidade "
-    "de cancelamentos, com 449 clientes. Entretanto, a Europa teve "
-    "a maior taxa de cancelamento, com 51,67%."
-)
+
+if not dados_regiao.empty:
+    maior_regiao = dados_regiao.iloc[0]
+
+    st.write(
+        f"Interpretação: a região com mais cancelamentos foi "
+        f"{maior_regiao['Região']}, com "
+        f"{maior_regiao['Cancelamentos']} clientes."
+    )
