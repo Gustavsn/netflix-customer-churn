@@ -20,7 +20,7 @@ podem estar associados à saída dos clientes da plataforma.
 
 st.header("Sobre o conjunto de dados")
 
-df = pd.read_csv("dataset/netflix_customer_churn.csv")
+df = pd.read_csv("dataset/netflix_customer_churn_tratado.csv")
 
 col1, col2 = st.columns(2)
 

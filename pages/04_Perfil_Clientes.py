@@ -8,21 +8,7 @@ st.set_page_config(page_title="Perfil dos Clientes", layout="wide")
 st.title("Perfil dos Clientes")
 st.write("Análise das características dos clientes que cancelaram.")
 
-df = pd.read_csv("dataset/netflix_customer_churn.csv")
-
-# Identificar clientes que cancelaram
-df["status_churn"] = df["churned"].astype(str).str.strip().str.lower()
-
-df["status_churn"] = df["status_churn"].replace({
-    "1": "Cancelou",
-    "true": "Cancelou",
-    "yes": "Cancelou",
-    "churned": "Cancelou",
-    "0": "Ativo",
-    "false": "Ativo",
-    "no": "Ativo",
-    "not churned": "Ativo"
-})
+df = pd.read_csv("dataset/netflix_customer_churn_tratado.csv")
 
 cancelados = df[df["status_churn"] == "Cancelou"].copy()
 
