@@ -29,6 +29,12 @@ grafico_horas = px.box(
 
 st.plotly_chart(grafico_horas, use_container_width=True)
 
+st.write(
+    "Interpretação: os clientes que cancelaram assistiam, em média, "
+    "5,92 horas, enquanto os clientes ativos assistiam 17,45 horas. "
+    "Isso indica uma relação entre menor tempo de uso e cancelamento."
+)
+
 # Gráfico 5: cancelamentos por dispositivo
 st.subheader("5. Cancelamentos por dispositivo")
 
@@ -50,6 +56,12 @@ grafico_dispositivo = px.bar(
 
 st.plotly_chart(grafico_dispositivo, use_container_width=True)
 
+st.write(
+    "Interpretação: o tablet apresentou a maior quantidade de "
+    "cancelamentos, com 524 clientes, seguido pelo laptop, com 521. "
+    "Entretanto, as diferenças entre os dispositivos são pequenas."
+)
+
 # Gráfico 6: cancelamentos por tempo desde o último acesso
 st.subheader("6. Último acesso dos clientes")
 
@@ -64,7 +76,7 @@ grafico_acesso = px.histogram(
 st.plotly_chart(grafico_acesso, use_container_width=True)
 
 st.write(
-    "Interpretação: os gráficos permitem investigar se o tempo de uso, "
-    "o dispositivo e o período sem acessar a plataforma apresentam "
-    "relações com o cancelamento."
+    "Interpretação: os clientes que cancelaram ficaram, em média, "
+    "38,31 dias sem acessar a plataforma. Esse resultado reforça que "
+    "um período maior de inatividade pode estar relacionado ao cancelamento."
 )

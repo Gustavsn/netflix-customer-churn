@@ -15,8 +15,9 @@ cancelados = df[df["status_churn"] == "Cancelou"].copy()
 # Criar faixas etárias
 cancelados["faixa_etaria"] = pd.cut(
     cancelados["age"],
-    bins=[0, 20, 30, 40, 50, 100],
-    labels=["Até 20", "21 a 30", "31 a 40", "41 a 50", "Acima de 50"]
+    bins=[0, 17, 25, 35, 45, 55, 65, 100],
+    labels=["Até 17", "18 a 25", "26 a 35", "36 a 45",
+            "46 a 55", "56 a 65", "Acima de 65"]
 )
 
 # Filtro de região
@@ -54,6 +55,17 @@ grafico_idade = px.bar(
 
 st.plotly_chart(grafico_idade, use_container_width=True)
 
+if not dados_idade.empty:
+    maior_faixa = dados_idade.sort_values(
+        "Cancelamentos", ascending=False
+    ).iloc[0]
+
+    st.write(
+        f"Interpretação: a faixa etária com mais cancelamentos "
+        f"foi {maior_faixa['Faixa etária']}, com "
+        f"{maior_faixa['Cancelamentos']} clientes."
+    )
+
 # Gráfico 8: gêneros favoritos
 st.subheader("8. Gêneros favoritos dos clientes que cancelaram")
 
@@ -75,7 +87,12 @@ grafico_genero = px.bar(
 
 st.plotly_chart(grafico_genero, use_container_width=True)
 
-st.write(
-    "Interpretação: os gráficos permitem identificar as faixas etárias "
-    "e os gêneros favoritos mais frequentes entre os clientes que cancelaram."
-)
+if not dados_genero.empty:
+    maior_genero = dados_genero.iloc[0]
+
+    st.write(
+        f"Interpretação: o gênero favorito mais frequente entre "
+        f"os clientes que cancelaram foi "
+        f"{maior_genero['Gênero favorito']}, com "
+        f"{maior_genero['Clientes']} clientes."
+    )
